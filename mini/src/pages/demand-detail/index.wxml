@@ -1,0 +1,12 @@
+<view class="page demand-detail" wx:if="{{vm}}">
+  <view class="title">{{vm.title}}</view>
+  <view class="meta">{{vm.publisherName}}（{{vm.publisherCompany}}）<text wx:if="{{vm.publisherVerified}}">已认证</text></view>
+  <view class="budget">预算 {{vm.budgetText}}（区间 {{vm.rangeText}}）</view>
+  <view class="summary">{{vm.summary}}</view>
+  <view class="facts">{{vm.statusText}} · {{vm.visibilityText}} · {{vm.quoteCount}} 家报价 · {{vm.quoteState}}</view>
+  <view class="deadline">截止 {{vm.deadlineAt}} · 发布于 {{vm.publishedAt}}</view>
+  <view class="files">
+    <view wx:for="{{vm.attachments}}" wx:key="name">{{item.name}}（{{item.sizeKb}}KB）</view>
+  </view>
+  <button wx:if="{{vm.contactVisible}}">联系需求方</button>
+</view>

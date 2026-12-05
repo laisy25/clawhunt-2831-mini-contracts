@@ -1,0 +1,8 @@
+<view class="page my-demands">
+  <view class="total">共 {{total}} 条需求</view>
+  <view class="card" wx:for="{{cards}}" wx:key="id">
+    <view class="title">{{item.title}}</view>
+    <view class="meta">{{item.statusText}} · {{item.visibilityText}} · {{item.budget}}</view>
+    <view class="meta">{{item.quotes}} 家报价 · {{item.createdAt}}</view>
+  </view>
+</view>

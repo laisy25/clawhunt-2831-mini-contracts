@@ -1,0 +1,123 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.example.test/mini/profile-verify.json",
+  "title": "认证 · pages/profile-verify/index",
+  "description": "小程序页面消费方契约：校验响应信封中的 data 载荷。",
+  "x-page": "profile-verify",
+  "x-page-route": "pages/profile-verify/index",
+  "x-page-title": "认证",
+  "x-endpoint": {
+    "method": "GET",
+    "path": "/api/mini/me/verification"
+  },
+  "x-envelope": {
+    "required": [
+      "code",
+      "message",
+      "data"
+    ],
+    "ok_code": 0
+  },
+  "x-enum-source": {
+    "/data/status": "VERIFICATION_STATUSES"
+  },
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "status",
+    "status_label",
+    "required_fields",
+    "documents",
+    "submitted_at",
+    "reviewed_at",
+    "reject_reason",
+    "can_resubmit"
+  ],
+  "properties": {
+    "status": {
+      "type": "string",
+      "enum": [
+        "unverified",
+        "pending",
+        "verified",
+        "rejected"
+      ]
+    },
+    "status_label": {
+      "type": "string"
+    },
+    "required_fields": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "required": [
+          "key",
+          "label",
+          "filled"
+        ],
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "filled": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "documents": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "required": [
+          "key",
+          "label",
+          "required",
+          "uploaded"
+        ],
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "required": {
+            "type": "boolean"
+          },
+          "uploaded": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "submitted_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "reviewed_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "reject_reason": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "can_resubmit": {
+      "type": "boolean"
+    }
+  }
+}

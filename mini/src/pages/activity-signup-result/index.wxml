@@ -1,0 +1,10 @@
+<view class="page signup-result" wx:if="{{vm}}">
+  <view class="state">{{vm.stateText}}</view>
+  <view class="title">{{vm.activityTitle}}</view>
+  <view class="queue" wx:if="{{vm.queue > 0}}">候补/排队序号 {{vm.queue}}</view>
+  <view class="checked" wx:if="{{vm.checkedInAt}}">签到时间 {{vm.checkedInAt}}</view>
+  <view class="notice">{{vm.notice}}</view>
+  <view class="actions">
+    <button wx:for="{{vm.actions}}" wx:key="key" disabled="{{item.disabled}}">{{item.label}}</button>
+  </view>
+</view>

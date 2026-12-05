@@ -1,0 +1,11 @@
+<view class="page activity-list">
+  <scroll-view scroll-x class="tabs">
+    <view wx:for="{{tabs}}" wx:key="value">{{item.label}}</view>
+  </scroll-view>
+  <view class="card" wx:for="{{cards}}" wx:key="id">
+    <image src="{{item.cover}}" mode="aspectFill" />
+    <view class="title">{{item.title}}</view>
+    <view class="meta">{{item.startsAt}} – {{item.endsAt}} · {{item.venue}}</view>
+    <view class="tags">{{item.statusText}} · {{item.stateText}} · 余 {{item.seats}} 席 · {{item.feeText}}</view>
+  </view>
+</view>

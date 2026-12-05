@@ -1,0 +1,13 @@
+{
+  "description": "会员空间平台 · 会员小程序（S3-MINI 接口桩消费方）",
+  "appid": "touristappid",
+  "projectname": "member-space-mini",
+  "compileType": "miniprogram",
+  "miniprogramRoot": "./",
+  "setting": {
+    "urlCheck": false,
+    "es6": true,
+    "minified": false
+  },
+  "libVersion": "3.5.5"
+}

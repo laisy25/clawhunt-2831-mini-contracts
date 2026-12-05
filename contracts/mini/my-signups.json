@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.example.test/mini/my-signups.json",
+  "title": "我的报名 · pages/my-signups/index",
+  "description": "小程序页面消费方契约：校验响应信封中的 data 载荷。",
+  "x-page": "my-signups",
+  "x-page-route": "pages/my-signups/index",
+  "x-page-title": "我的报名",
+  "x-endpoint": {
+    "method": "GET",
+    "path": "/api/mini/me/signups",
+    "query": {
+      "page": 1,
+      "page_size": 10
+    }
+  },
+  "x-envelope": {
+    "required": [
+      "code",
+      "message",
+      "data"
+    ],
+    "ok_code": 0
+  },
+  "x-enum-source": {
+    "/data/items/*/signup_state": "SIGNUP_STATES"
+  },
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "items",
+    "page",
+    "page_size",
+    "total"
+  ],
+  "properties": {
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "required": [
+          "signup_id",
+          "activity_id",
+          "activity_title",
+          "signup_state",
+          "starts_at",
+          "venue_name",
+          "checked_in_at"
+        ],
+        "properties": {
+          "signup_id": {
+            "type": "string"
+          },
+          "activity_id": {
+            "type": "string"
+          },
+          "activity_title": {
+            "type": "string"
+          },
+          "signup_state": {
+            "type": "string",
+            "enum": [
+              "pending_review",
+              "confirmed",
+              "waitlisted",
+              "checked_in",
+              "cancelled",
+              "rejected"
+            ]
+          },
+          "starts_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "venue_name": {
+            "type": "string"
+          },
+          "checked_in_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          }
+        }
+      }
+    },
+    "page": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "page_size": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 50
+    },
+    "total": {
+      "type": "integer",
+      "minimum": 0
+    }
+  }
+}

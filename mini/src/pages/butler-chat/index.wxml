@@ -1,0 +1,16 @@
+<view class="page butler-chat" wx:if="{{vm}}">
+  <scroll-view scroll-y class="messages">
+    <view wx:for="{{vm.bubbles}}" wx:key="id" class="{{item.mine ? 'bubble mine' : 'bubble'}}">
+      <view class="text">{{item.text}}</view>
+      <view class="card" wx:if="{{item.cardTitle}}">{{item.cardTitle}}</view>
+      <view class="time">{{item.time}}</view>
+    </view>
+  </scroll-view>
+  <view class="quick">
+    <text wx:for="{{vm.quickReplies}}" wx:key="*this">{{item}}</text>
+  </view>
+  <view class="composer">
+    <input value="{{draft}}" bindinput="onInput" placeholder="和管家说点什么" />
+    <button bindtap="onSend">发送</button>
+  </view>
+</view>

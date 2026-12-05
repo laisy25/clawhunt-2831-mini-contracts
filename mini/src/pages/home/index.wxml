@@ -1,0 +1,22 @@
+<view class="page home">
+  <view class="greeting">{{vm.greeting}}</view>
+  <view class="stats" wx:if="{{vm}}">
+    <text>近期活动 {{vm.stats.activity}}</text>
+    <text>未读 {{vm.stats.message}}</text>
+    <text>待处理需求 {{vm.stats.demand}}</text>
+  </view>
+  <swiper class="banners" wx:if="{{vm}}">
+    <swiper-item wx:for="{{vm.banners}}" wx:key="id">
+      <image src="{{item.image}}" mode="aspectFill" />
+      <text>{{item.title}}</text>
+    </swiper-item>
+  </swiper>
+  <view class="entries" wx:if="{{vm}}">
+    <view wx:for="{{vm.entries}}" wx:key="key" data-key="{{item.key}}">
+      <image src="{{item.icon}}" /><text>{{item.title}}</text>
+    </view>
+  </view>
+  <view class="notices" wx:if="{{vm}}">
+    <view wx:for="{{vm.notices}}" wx:key="id">{{item.title}} · {{item.time}}</view>
+  </view>
+</view>

@@ -1,0 +1,13 @@
+<view class="page verify" wx:if="{{vm}}">
+  <view class="state">{{vm.statusText}}</view>
+  <view class="missing" wx:if="{{vm.missingCount > 0}}">还有 {{vm.missingCount}} 项待补充</view>
+  <view class="fields">
+    <view wx:for="{{vm.fieldText}}" wx:key="*this">{{item}}</view>
+  </view>
+  <view class="docs">
+    <view wx:for="{{vm.docText}}" wx:key="*this">{{item}}</view>
+  </view>
+  <view class="time">提交 {{vm.submittedAt}} · 审核 {{vm.reviewedAt}}</view>
+  <view class="reason" wx:if="{{vm.rejectReason}}">{{vm.rejectReason}}</view>
+  <button wx:if="{{vm.canResubmit}}">重新提交</button>
+</view>

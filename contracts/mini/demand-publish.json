@@ -1,0 +1,167 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.example.test/mini/demand-publish.json",
+  "title": "发布需求 · pages/demand-publish/index",
+  "description": "小程序页面消费方契约：校验响应信封中的 data 载荷。",
+  "x-page": "demand-publish",
+  "x-page-route": "pages/demand-publish/index",
+  "x-page-title": "发布需求",
+  "x-endpoint": {
+    "method": "GET",
+    "path": "/api/mini/demands/form-options"
+  },
+  "x-envelope": {
+    "required": [
+      "code",
+      "message",
+      "data"
+    ],
+    "ok_code": 0
+  },
+  "x-enum-source": {},
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "categories",
+    "budget_ranges",
+    "deadline_max_days",
+    "fields"
+  ],
+  "properties": {
+    "categories": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "required": [
+          "key",
+          "label",
+          "enabled"
+        ],
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "enabled": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "budget_ranges": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "required": [
+          "key",
+          "label",
+          "min_fen"
+        ],
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "min_fen": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "max_fen": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "deadline_max_days": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 90
+    },
+    "fields": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "required": [
+          "key",
+          "label",
+          "required",
+          "max_length"
+        ],
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "required": {
+            "type": "boolean"
+          },
+          "max_length": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      }
+    },
+    "draft_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "x-submit": {
+    "endpoint": {
+      "method": "POST",
+      "path": "/api/mini/demands"
+    },
+    "schema": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "id",
+        "title",
+        "status",
+        "created_at",
+        "next_action"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "pending_review",
+            "published",
+            "matched",
+            "closed",
+            "rejected"
+          ]
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "next_action": {
+          "type": "string"
+        }
+      }
+    },
+    "enum-source": {
+      "/data/status": "DEMAND_STATUSES"
+    }
+  }
+}

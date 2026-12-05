@@ -1,0 +1,153 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.example.test/mini/activity-list.json",
+  "title": "活动列表 · pages/activity-list/index",
+  "description": "小程序页面消费方契约：校验响应信封中的 data 载荷。",
+  "x-page": "activity-list",
+  "x-page-route": "pages/activity-list/index",
+  "x-page-title": "活动列表",
+  "x-endpoint": {
+    "method": "GET",
+    "path": "/api/mini/activities",
+    "query": {
+      "page": 1,
+      "page_size": 10,
+      "status": "all"
+    }
+  },
+  "x-envelope": {
+    "required": [
+      "code",
+      "message",
+      "data"
+    ],
+    "ok_code": 0
+  },
+  "x-enum-source": {
+    "/data/items/*/status": "ACTIVITY_STATUSES",
+    "/data/items/*/signup_state": "SIGNUP_STATES"
+  },
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "items",
+    "page",
+    "page_size",
+    "total",
+    "has_more",
+    "status_options"
+  ],
+  "properties": {
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "required": [
+          "id",
+          "title",
+          "starts_at",
+          "ends_at",
+          "status",
+          "signup_state",
+          "venue_name",
+          "remaining_seats",
+          "fee_fen"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "cover_url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "starts_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "ends_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "draft",
+              "published",
+              "full",
+              "finished",
+              "cancelled"
+            ]
+          },
+          "signup_state": {
+            "type": "string",
+            "enum": [
+              "pending_review",
+              "confirmed",
+              "waitlisted",
+              "checked_in",
+              "cancelled",
+              "rejected"
+            ]
+          },
+          "venue_name": {
+            "type": "string"
+          },
+          "remaining_seats": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "fee_fen": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "page": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "page_size": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 50
+    },
+    "total": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "has_more": {
+      "type": "boolean"
+    },
+    "status_options": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "required": [
+          "value",
+          "label"
+        ],
+        "properties": {
+          "value": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

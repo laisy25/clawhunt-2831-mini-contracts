@@ -1,0 +1,14 @@
+<view class="page me" wx:if="{{vm}}">
+  <view class="head">
+    <image src="{{vm.avatar}}" />
+    <text>{{vm.nickname}}</text>
+    <text class="level">{{vm.levelLabel}}</text>
+  </view>
+  <view class="company">{{vm.companyLine}} · {{vm.role}}</view>
+  <view class="stats">{{vm.statsLine}}</view>
+  <view class="badges">
+    <text wx:for="{{vm.badges}}" wx:key="*this">{{item}}</text>
+  </view>
+  <view class="joined">加入于 {{vm.joinedAt}} · 会员编号 {{vm.memberId}}</view>
+  <view class="verify">认证状态：{{vm.verification}}</view>
+</view>

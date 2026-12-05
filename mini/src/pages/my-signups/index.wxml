@@ -1,0 +1,8 @@
+<view class="page my-signups">
+  <view class="total">共 {{total}} 条报名</view>
+  <view class="card" wx:for="{{cards}}" wx:key="signupId">
+    <view class="title">{{item.title}}</view>
+    <view class="meta">{{item.stateText}} · {{item.startsAt}} · {{item.venue}}</view>
+    <view class="meta">签到：{{item.checkedInAt}}</view>
+  </view>
+</view>

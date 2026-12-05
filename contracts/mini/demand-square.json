@@ -1,0 +1,139 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.example.test/mini/demand-square.json",
+  "title": "需求广场 · pages/demand-square/index",
+  "description": "小程序页面消费方契约：校验响应信封中的 data 载荷。",
+  "x-page": "demand-square",
+  "x-page-route": "pages/demand-square/index",
+  "x-page-title": "需求广场",
+  "x-endpoint": {
+    "method": "GET",
+    "path": "/api/mini/demands",
+    "query": {
+      "page": 1,
+      "page_size": 10
+    }
+  },
+  "x-envelope": {
+    "required": [
+      "code",
+      "message",
+      "data"
+    ],
+    "ok_code": 0
+  },
+  "x-enum-source": {
+    "/data/items/*/status": "DEMAND_STATUSES"
+  },
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "items",
+    "page",
+    "page_size",
+    "total",
+    "has_more",
+    "categories"
+  ],
+  "properties": {
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "required": [
+          "id",
+          "title",
+          "summary",
+          "budget_fen",
+          "status",
+          "publisher_name",
+          "quote_count"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "summary": {
+            "type": "string"
+          },
+          "budget_fen": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "pending_review",
+              "published",
+              "matched",
+              "closed",
+              "rejected"
+            ]
+          },
+          "publisher_name": {
+            "type": "string"
+          },
+          "city": {
+            "type": "string"
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "published_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "quote_count": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "page": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "page_size": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 50
+    },
+    "total": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "has_more": {
+      "type": "boolean"
+    },
+    "categories": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "required": [
+          "key",
+          "label"
+        ],
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "enabled": {
+            "type": "boolean"
+          }
+        }
+      }
+    }
+  }
+}

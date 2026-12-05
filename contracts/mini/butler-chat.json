@@ -1,0 +1,111 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.example.test/mini/butler-chat.json",
+  "title": "管家对话 · pages/butler-chat/index",
+  "description": "小程序页面消费方契约：校验响应信封中的 data 载荷。",
+  "x-page": "butler-chat",
+  "x-page-route": "pages/butler-chat/index",
+  "x-page-title": "管家对话",
+  "x-endpoint": {
+    "method": "GET",
+    "path": "/api/mini/butler/messages",
+    "query": {
+      "conversation_id": "conv-2831-0001",
+      "after_seq": 0
+    }
+  },
+  "x-envelope": {
+    "required": [
+      "code",
+      "message",
+      "data"
+    ],
+    "ok_code": 0
+  },
+  "x-enum-source": {
+    "/data/messages/*/role": "MESSAGE_ROLES",
+    "/data/messages/*/kind": "MESSAGE_KINDS"
+  },
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "conversation_id",
+    "messages",
+    "quick_replies",
+    "has_more"
+  ],
+  "properties": {
+    "conversation_id": {
+      "type": "string"
+    },
+    "messages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "required": [
+          "id",
+          "role",
+          "kind",
+          "text",
+          "created_at"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "member",
+              "butler"
+            ]
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "text",
+              "card",
+              "system"
+            ]
+          },
+          "text": {
+            "type": "string"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "card": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "additionalProperties": true,
+            "required": [
+              "title",
+              "action_url"
+            ],
+            "properties": {
+              "title": {
+                "type": "string"
+              },
+              "action_url": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "quick_replies": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "has_more": {
+      "type": "boolean"
+    }
+  }
+}

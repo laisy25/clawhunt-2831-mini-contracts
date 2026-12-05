@@ -1,0 +1,196 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.example.test/mini/home.json",
+  "title": "首页 · pages/home/index",
+  "description": "小程序页面消费方契约：校验响应信封中的 data 载荷。",
+  "x-page": "home",
+  "x-page-route": "pages/home/index",
+  "x-page-title": "首页",
+  "x-endpoint": {
+    "method": "GET",
+    "path": "/api/mini/home"
+  },
+  "x-envelope": {
+    "required": [
+      "code",
+      "message",
+      "data"
+    ],
+    "ok_code": 0
+  },
+  "x-enum-source": {
+    "/data/banners/*/target_type": "BANNER_TARGET_TYPES",
+    "/data/quick_entries/*/key": "QUICK_ENTRY_KEYS"
+  },
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "greeting",
+    "banners",
+    "quick_entries",
+    "stats",
+    "notices"
+  ],
+  "properties": {
+    "greeting": {
+      "type": "string"
+    },
+    "banners": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "required": [
+          "id",
+          "title",
+          "image_url",
+          "target_type",
+          "target_id"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "image_url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "target_type": {
+            "type": "string",
+            "enum": [
+              "activity",
+              "demand",
+              "page",
+              "none"
+            ]
+          },
+          "target_id": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "quick_entries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "required": [
+          "key",
+          "title",
+          "icon_url",
+          "enabled"
+        ],
+        "properties": {
+          "key": {
+            "type": "string",
+            "enum": [
+              "activity",
+              "demand",
+              "publish",
+              "verify",
+              "butler"
+            ]
+          },
+          "title": {
+            "type": "string"
+          },
+          "icon_url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "enabled": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "stats": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "upcoming_activity_count",
+        "unread_message_count",
+        "pending_demand_count"
+      ],
+      "properties": {
+        "upcoming_activity_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "unread_message_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "pending_demand_count": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "notices": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "required": [
+          "id",
+          "title",
+          "published_at",
+          "pinned"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "published_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "pinned": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "upcoming_activities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "required": [
+          "id",
+          "title",
+          "starts_at",
+          "venue_name",
+          "remaining_seats"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "starts_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "venue_name": {
+            "type": "string"
+          },
+          "remaining_seats": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,132 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.example.test/mini/profile-me.json",
+  "title": "我的 · pages/profile-me/index",
+  "description": "小程序页面消费方契约：校验响应信封中的 data 载荷。",
+  "x-page": "profile-me",
+  "x-page-route": "pages/profile-me/index",
+  "x-page-title": "我的",
+  "x-endpoint": {
+    "method": "GET",
+    "path": "/api/mini/me"
+  },
+  "x-envelope": {
+    "required": [
+      "code",
+      "message",
+      "data"
+    ],
+    "ok_code": 0
+  },
+  "x-enum-source": {
+    "/data/verification_status": "VERIFICATION_STATUSES"
+  },
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "member_id",
+    "nickname",
+    "company",
+    "level_label",
+    "verification_status",
+    "stats",
+    "joined_at"
+  ],
+  "properties": {
+    "member_id": {
+      "type": "string"
+    },
+    "nickname": {
+      "type": "string"
+    },
+    "avatar_url": {
+      "type": "string",
+      "format": "uri"
+    },
+    "company": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "name",
+        "industry",
+        "city",
+        "role"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "industry": {
+          "type": "string"
+        },
+        "city": {
+          "type": "string"
+        },
+        "role": {
+          "type": "string"
+        }
+      }
+    },
+    "level": {
+      "type": "string"
+    },
+    "level_label": {
+      "type": "string"
+    },
+    "verification_status": {
+      "type": "string",
+      "enum": [
+        "unverified",
+        "pending",
+        "verified",
+        "rejected"
+      ]
+    },
+    "stats": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "signup_count",
+        "demand_count",
+        "quote_count"
+      ],
+      "properties": {
+        "signup_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "demand_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "quote_count": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "badges": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "required": [
+          "key",
+          "label"
+        ],
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "joined_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

@@ -1,0 +1,16 @@
+<view class="page activity-detail" wx:if="{{vm}}">
+  <image class="cover" src="{{vm.cover}}" mode="aspectFill" />
+  <view class="title">{{vm.title}}</view>
+  <view class="state">{{vm.stateText}} · 余 {{vm.seats}}/{{vm.capacity}} 席</view>
+  <view class="time">{{vm.startsAt}} – {{vm.endsAt}}，报名截止 {{vm.deadline}}</view>
+  <view class="venue">{{vm.venueName}}（{{vm.venueAddress}}）</view>
+  <view class="summary">{{vm.summary}}</view>
+  <view class="agenda">
+    <view wx:for="{{vm.agendaText}}" wx:key="*this">{{item}}</view>
+  </view>
+  <view class="requirements">
+    <view wx:for="{{vm.requirements}}" wx:key="*this">· {{item}}</view>
+  </view>
+  <button disabled="{{!vm.canSignup}}">立即报名</button>
+  <view class="contact">{{vm.contactText}} · {{vm.organizerName}}</view>
+</view>

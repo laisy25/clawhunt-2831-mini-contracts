@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.example.test/mini/activity-signup-result.json",
+  "title": "报名结果 · pages/activity-signup-result/index",
+  "description": "小程序页面消费方契约：校验响应信封中的 data 载荷。",
+  "x-page": "activity-signup-result",
+  "x-page-route": "pages/activity-signup-result/index",
+  "x-page-title": "报名结果",
+  "x-endpoint": {
+    "method": "GET",
+    "path": "/api/mini/activities/{activity_id}/signup-result",
+    "path_params": {
+      "activity_id": "a1f3c8d2-6b47-4e95-8c01-2d9e7a5b4c33"
+    },
+    "query": {
+      "signup_id": "5d2b7c41-8a09-4f13-b6e2-7c1a9d4e6f20"
+    }
+  },
+  "x-envelope": {
+    "required": [
+      "code",
+      "message",
+      "data"
+    ],
+    "ok_code": 0
+  },
+  "x-enum-source": {
+    "/data/signup_state": "SIGNUP_STATES"
+  },
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "signup_id",
+    "activity_id",
+    "activity_title",
+    "signup_state",
+    "signup_state_label",
+    "queue_position",
+    "checked_in_at",
+    "notice",
+    "actions"
+  ],
+  "properties": {
+    "signup_id": {
+      "type": "string"
+    },
+    "activity_id": {
+      "type": "string"
+    },
+    "activity_title": {
+      "type": "string"
+    },
+    "signup_state": {
+      "type": "string",
+      "enum": [
+        "pending_review",
+        "confirmed",
+        "waitlisted",
+        "checked_in",
+        "cancelled",
+        "rejected"
+      ]
+    },
+    "signup_state_label": {
+      "type": "string"
+    },
+    "queue_position": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "checked_in_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "notice": {
+      "type": "string"
+    },
+    "actions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "required": [
+          "key",
+          "label",
+          "enabled"
+        ],
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "enabled": {
+            "type": "boolean"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,12 @@
+<form bindsubmit="onSubmit" wx:if="{{form}}">
+  <view class="categories">
+    <view wx:for="{{form.categories}}" wx:key="key" class="{{item.disabled ? 'disabled' : ''}}">{{item.label}}</view>
+  </view>
+  <view class="ranges">
+    <view wx:for="{{form.ranges}}" wx:key="key">{{item.label}}（{{item.minFen}} – {{item.maxFen}} 分）</view>
+  </view>
+  <view class="hint">截止时间最长 {{form.maxDays}} 天内</view>
+  <input wx:for="{{form.fields}}" wx:key="key" name="{{item.key}}" maxlength="{{item.maxLength}}"
+         placeholder="{{item.label}}{{item.required ? '（必填）' : ''}}" />
+  <button form-type="submit" loading="{{submitting}}">提交审核</button>
+</form>

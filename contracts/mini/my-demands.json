@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.example.test/mini/my-demands.json",
+  "title": "我的需求 · pages/my-demands/index",
+  "description": "小程序页面消费方契约：校验响应信封中的 data 载荷。",
+  "x-page": "my-demands",
+  "x-page-route": "pages/my-demands/index",
+  "x-page-title": "我的需求",
+  "x-endpoint": {
+    "method": "GET",
+    "path": "/api/mini/me/demands",
+    "query": {
+      "page": 1,
+      "page_size": 10
+    }
+  },
+  "x-envelope": {
+    "required": [
+      "code",
+      "message",
+      "data"
+    ],
+    "ok_code": 0
+  },
+  "x-enum-source": {
+    "/data/items/*/status": "DEMAND_STATUSES",
+    "/data/items/*/visibility": "DEMAND_VISIBILITIES"
+  },
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "items",
+    "page",
+    "page_size",
+    "total"
+  ],
+  "properties": {
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "required": [
+          "id",
+          "title",
+          "status",
+          "visibility",
+          "quote_count",
+          "budget_fen",
+          "created_at"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "pending_review",
+              "published",
+              "matched",
+              "closed",
+              "rejected"
+            ]
+          },
+          "visibility": {
+            "type": "string",
+            "enum": [
+              "public",
+              "members_only"
+            ]
+          },
+          "quote_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "budget_fen": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      }
+    },
+    "page": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "page_size": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 50
+    },
+    "total": {
+      "type": "integer",
+      "minimum": 0
+    }
+  }
+}

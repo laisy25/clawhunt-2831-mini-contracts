@@ -1,0 +1,195 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.example.test/mini/activity-detail.json",
+  "title": "活动详情 · pages/activity-detail/index",
+  "description": "小程序页面消费方契约：校验响应信封中的 data 载荷。",
+  "x-page": "activity-detail",
+  "x-page-route": "pages/activity-detail/index",
+  "x-page-title": "活动详情",
+  "x-endpoint": {
+    "method": "GET",
+    "path": "/api/mini/activities/{activity_id}",
+    "path_params": {
+      "activity_id": "a1f3c8d2-6b47-4e95-8c01-2d9e7a5b4c33"
+    }
+  },
+  "x-envelope": {
+    "required": [
+      "code",
+      "message",
+      "data"
+    ],
+    "ok_code": 0
+  },
+  "x-enum-source": {
+    "/data/status": "ACTIVITY_STATUSES",
+    "/data/signup_state": "SIGNUP_STATES"
+  },
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "id",
+    "title",
+    "starts_at",
+    "ends_at",
+    "signup_deadline",
+    "signup_state",
+    "status",
+    "capacity",
+    "remaining_seats",
+    "fee_fen",
+    "venue",
+    "organizer",
+    "tags",
+    "can_signup"
+  ],
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "summary": {
+      "type": "string"
+    },
+    "cover_url": {
+      "type": "string",
+      "format": "uri"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "published",
+        "full",
+        "finished",
+        "cancelled"
+      ]
+    },
+    "starts_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "ends_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "signup_deadline": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "signup_state": {
+      "type": "string",
+      "enum": [
+        "pending_review",
+        "confirmed",
+        "waitlisted",
+        "checked_in",
+        "cancelled",
+        "rejected"
+      ]
+    },
+    "capacity": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "remaining_seats": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "fee_fen": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "venue": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "name",
+        "address"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "address": {
+          "type": "string"
+        },
+        "lat": {
+          "type": "number"
+        },
+        "lng": {
+          "type": "number"
+        }
+      }
+    },
+    "organizer": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "name"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "avatar_url": {
+          "type": "string",
+          "format": "uri"
+        }
+      }
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "agenda": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "required": [
+          "at",
+          "title"
+        ],
+        "properties": {
+          "at": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "contact": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "staff_name",
+        "qr_url"
+      ],
+      "properties": {
+        "staff_name": {
+          "type": "string"
+        },
+        "qr_url": {
+          "type": "string",
+          "format": "uri"
+        }
+      }
+    },
+    "can_signup": {
+      "type": "boolean"
+    },
+    "requirements": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

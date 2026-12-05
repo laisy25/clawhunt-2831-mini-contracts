@@ -1,0 +1,11 @@
+<view class="page demand-square">
+  <view class="tabs">
+    <view wx:for="{{tabs}}" wx:key="key" class="{{item.disabled ? 'disabled' : ''}}">{{item.label}}</view>
+  </view>
+  <view class="card" wx:for="{{cards}}" wx:key="id">
+    <view class="title">{{item.title}}</view>
+    <view class="summary">{{item.summary}}</view>
+    <view class="meta">{{item.publisher}} · {{item.city}} · {{item.budget}} · {{item.statusText}}</view>
+    <view class="quotes">{{item.quotes}} 家企业报价 · {{item.publishedAt}}</view>
+  </view>
+</view>

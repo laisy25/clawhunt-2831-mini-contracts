@@ -1,0 +1,24 @@
+{
+  "pages": [
+    "pages/home/index",
+    "pages/activity-list/index",
+    "pages/activity-detail/index",
+    "pages/activity-signup-result/index",
+    "pages/demand-square/index",
+    "pages/demand-detail/index",
+    "pages/demand-publish/index",
+    "pages/profile-verify/index",
+    "pages/profile-me/index",
+    "pages/my-demands/index",
+    "pages/my-signups/index",
+    "pages/butler-chat/index"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#1f3a5f",
+    "navigationBarTextStyle": "white",
+    "navigationBarTitleText": "会员空间",
+    "backgroundColor": "#f5f6f8"
+  },
+  "style": "v2",
+  "lazyCodeLoading": "requiredComponents"
+}
