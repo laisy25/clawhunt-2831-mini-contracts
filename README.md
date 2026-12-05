@@ -55,6 +55,39 @@
 - 契约里的 `x-enum-source` 标明该 enum 来自后端哪个注册表（`app/mini/enums.py`），
   三处（后端注册表 / 契约 / TS 联合类型）任一不一致都会让用例失败。
 
+## 页面 → 契约 → 用例矩阵
+
+| 页面 | 契约文件 | 用例 |
+| --- | --- | --- |
+| 首页（`home`） | `contracts/mini/home.json` | `tests/test_page_contracts.py::`test_page_response_matches_contract[home]`` |
+| 活动列表（`activity-list`） | `contracts/mini/activity-list.json` | `tests/test_page_contracts.py::`test_page_response_matches_contract[activity-list]`` |
+| 活动详情（`activity-detail`） | `contracts/mini/activity-detail.json` | `tests/test_page_contracts.py::`test_page_response_matches_contract[activity-detail]`` |
+| 报名结果（`activity-signup-result`） | `contracts/mini/activity-signup-result.json` | `tests/test_page_contracts.py::`test_page_response_matches_contract[activity-signup-result]`` |
+| 需求广场（`demand-square`） | `contracts/mini/demand-square.json` | `tests/test_page_contracts.py::`test_page_response_matches_contract[demand-square]`` |
+| 需求详情（`demand-detail`） | `contracts/mini/demand-detail.json` | `tests/test_page_contracts.py::`test_page_response_matches_contract[demand-detail]`` |
+| 发布需求（`demand-publish`） | `contracts/mini/demand-publish.json` | `tests/test_page_contracts.py::`test_page_response_matches_contract[demand-publish]` + `test_submit_result_contract`` |
+| 认证（`profile-verify`） | `contracts/mini/profile-verify.json` | `tests/test_page_contracts.py::`test_page_response_matches_contract[profile-verify]`` |
+| 我的（`profile-me`） | `contracts/mini/profile-me.json` | `tests/test_page_contracts.py::`test_page_response_matches_contract[profile-me]`` |
+| 我的需求（`my-demands`） | `contracts/mini/my-demands.json` | `tests/test_page_contracts.py::`test_page_response_matches_contract[my-demands]`` |
+| 我的报名（`my-signups`） | `contracts/mini/my-signups.json` | `tests/test_page_contracts.py::`test_page_response_matches_contract[my-signups]`` |
+| 管家对话（`butler-chat`） | `contracts/mini/butler-chat.json` | `tests/test_page_contracts.py::`test_page_response_matches_contract[butler-chat]`` |
+
+## signup_state 枚举与受影响页面
+
+任一值被后端删除时，`tests/test_enum_drift.py::test_each_signup_state_removal_is_detected` 会失败，
+并点名下列页面（这些页面的契约 `x-enum-source` 指向 `SIGNUP_STATES`）：
+
+| 枚举值 | 含义 | 受影响页面 |
+| --- | --- | --- |
+| `pending_review` | 待审核 | `activity-list`、`activity-detail`、`activity-signup-result`、`my-signups` |
+| `confirmed` | 已确认 | `activity-list`、`activity-detail`、`activity-signup-result`、`my-signups` |
+| `waitlisted` | 候补 | `activity-list`、`activity-detail`、`activity-signup-result`、`my-signups` |
+| `checked_in` | 已签到 | `activity-list`、`activity-detail`、`activity-signup-result`、`my-signups` |
+| `cancelled` | 已取消 | `activity-list`、`activity-detail`、`activity-signup-result`、`my-signups` |
+| `rejected` | 未通过 | `activity-list`、`activity-detail`、`activity-signup-result`、`my-signups` |
+
+枚举「多出」的情形由运行期拦截：响应里出现契约未声明的值时，
+`test_runtime_response_with_unknown_enum_value_fails` 让 `jsonschema` 的 `enum` 校验失败。
 ## 测试环境
 
 用例默认在 `127.0.0.1` 随机空闲端口起本仓库的接口桩（S3-MINI 未交付时的等价测试环境），
