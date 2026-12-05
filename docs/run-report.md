@@ -1,24 +1,24 @@
 # 运行报告 · 小程序消费方契约校验（#2831）
 
-- 运行时间：2026-12-05T12:44:20+08:00 → 2026-12-05T12:44:20+08:00
-- 被测服务：http://127.0.0.1:61025（本机 uvicorn + 接口桩内存数据）
+- 运行时间：2026-12-05T12:47:42+08:00 → 2026-12-05T12:47:42+08:00
+- 被测服务：http://127.0.0.1:65226（本机 uvicorn + 接口桩内存数据）
 - 契约数：12；校验方式：JSON Schema 2020-12（jsonschema Draft202012Validator）
 - 结论：全部通过
 
 | 页面 | HTTP | 响应大小 | 耗时 | 契约校验 | 备注 |
 | --- | --- | --- | --- | --- | --- |
-| `home` | 200 | 1696 B | 19.8 ms | 通过 | — |
-| `activity-list` | 200 | 1489 B | 1.9 ms | 通过 | — |
-| `activity-detail` | 200 | 1181 B | 1.6 ms | 通过 | — |
-| `activity-signup-result` | 200 | 514 B | 1.6 ms | 通过 | — |
-| `demand-square` | 200 | 1865 B | 1.6 ms | 通过 | — |
-| `demand-detail` | 200 | 790 B | 1.4 ms | 通过 | — |
-| `demand-publish` | 200 | 952 B | 1.3 ms | 通过 | POST /api/mini/demands → 201 |
-| `profile-verify` | 200 | 646 B | 0.9 ms | 通过 | — |
-| `profile-me` | 200 | 575 B | 0.8 ms | 通过 | — |
-| `my-demands` | 200 | 1022 B | 1.0 ms | 通过 | — |
+| `home` | 200 | 1696 B | 15.1 ms | 通过 | — |
+| `activity-list` | 200 | 1489 B | 1.7 ms | 通过 | — |
+| `activity-detail` | 200 | 1181 B | 1.1 ms | 通过 | — |
+| `activity-signup-result` | 200 | 514 B | 1.2 ms | 通过 | — |
+| `demand-square` | 200 | 1865 B | 1.3 ms | 通过 | — |
+| `demand-detail` | 200 | 790 B | 1.0 ms | 通过 | — |
+| `demand-publish` | 200 | 952 B | 1.9 ms | 通过 | POST /api/mini/demands → 201 |
+| `profile-verify` | 200 | 646 B | 1.5 ms | 通过 | — |
+| `profile-me` | 200 | 575 B | 1.1 ms | 通过 | — |
+| `my-demands` | 200 | 1022 B | 1.6 ms | 通过 | — |
 | `my-signups` | 200 | 2011 B | 1.4 ms | 通过 | — |
-| `butler-chat` | 200 | 766 B | 0.9 ms | 通过 | — |
+| `butler-chat` | 200 | 766 B | 1.2 ms | 通过 | — |
 
 ## 枚举漂移演练（验收 2）
 

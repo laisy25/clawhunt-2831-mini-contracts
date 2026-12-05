@@ -55,6 +55,21 @@
 - 契约里的 `x-enum-source` 标明该 enum 来自后端哪个注册表（`app/mini/enums.py`），
   三处（后端注册表 / 契约 / TS 联合类型）任一不一致都会让用例失败。
 
+## 测试环境
+
+用例默认在 `127.0.0.1` 随机空闲端口起本仓库的接口桩（S3-MINI 未交付时的等价测试环境），
+跑完即关。接客户/联调环境时只需设两个环境变量，用例、契约、断言都不改：
+
+```bash
+export MINI_BASE_URL="https://mini-test.example.internal"
+export MINI_TOKEN="<测试环境登录态>"
+python -m pytest
+```
+
+- `MINI_BASE_URL`：`/api/mini/*` 的基址（不带尾斜杠），就绪探针打 `/api/mini/healthz`；
+- `MINI_TOKEN`：请求头 `X-Mini-Token` 的登录态；未设时用接口桩内置令牌。
+- 本机回环请求一律 `trust_env=False`，不经过系统代理；超时 10s，环境未就绪 40s 内报错退出。
+
 ## 运行与测试
 
 ```bash

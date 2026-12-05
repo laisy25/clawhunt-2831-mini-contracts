@@ -7,6 +7,7 @@
 from __future__ import annotations
 
 import json
+import os
 import socket
 import subprocess
 import sys
@@ -38,7 +39,10 @@ def free_port() -> int:
         return sock.getsockname()[1]
 
 
-def start_server() -> tuple[subprocess.Popen, str]:
+def start_server() -> tuple[subprocess.Popen | None, str]:
+    external = (os.environ.get("MINI_BASE_URL") or "").rstrip("/")
+    if external:
+        return None, external
     port = free_port()
     proc = subprocess.Popen(
         [sys.executable, "-m", "uvicorn", "app.main:app", "--host", "127.0.0.1", "--port", str(port), "--log-level", "warning"],
@@ -61,6 +65,7 @@ def start_server() -> tuple[subprocess.Popen, str]:
 
 
 def main() -> int:
+    token = os.environ.get("MINI_TOKEN") or MINI_TOKEN
     contracts = load_contracts()
     backend = backend_enum_registry()
     proc, url = start_server()
@@ -68,7 +73,7 @@ def main() -> int:
     rows: list[tuple[str, str, str, int, str, str]] = []
     try:
         with httpx.Client(base_url=url, timeout=10.0, trust_env=False,
-                          headers={"X-Mini-Token": MINI_TOKEN}) as client:
+                          headers={"X-Mini-Token": token}) as client:
             started = datetime.now(CST)
             for page in PAGE_ORDER:
                 contract = contracts[page]
@@ -150,11 +155,12 @@ def main() -> int:
             print(f"  {page:<26} {status} {result} {note}")
         return 0 if all(r[4] == "通过" for r in rows) else 1
     finally:
-        proc.terminate()
-        try:
-            proc.wait(timeout=10)
-        except subprocess.TimeoutExpired:
-            proc.kill()
+        if proc is not None:
+            proc.terminate()
+            try:
+                proc.wait(timeout=10)
+            except subprocess.TimeoutExpired:
+                proc.kill()
 
 
 if __name__ == "__main__":

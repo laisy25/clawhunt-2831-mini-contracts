@@ -1,12 +1,14 @@
-"""pytest 夹具：起真实 uvicorn（回环），用真 HTTP 打 12 个 /api/mini/* 接口。
+"""pytest 夹具：对测试环境逐个请求 /api/mini/* 接口。
 
-本机验证口径：真实 HTTP + JSON Schema 校验；被测服务用内存接口桩，
-S3-MINI/S2-IAM 交付后替换数据层即可，契约与用例不变。
+测试环境两种来源：
+- 设 `MINI_BASE_URL` / `MINI_TOKEN`：直接打客户/联调环境（真实 HTTP，不改用例）；
+- 未设：在 127.0.0.1 随机空闲端口起本仓库的接口桩 uvicorn（S3-MINI 未交付时的等价环境），
+  跑完即关，不留后台进程。
 """
 
 from __future__ import annotations
 
-import json
+import os
 import socket
 import subprocess
 import sys
@@ -21,7 +23,8 @@ sys.path.insert(0, str(ROOT))
 
 from app.mini.routes import MINI_TOKEN  # noqa: E402
 
-BASE = "http://127.0.0.1:{port}"
+EXTERNAL_BASE_URL = (os.environ.get("MINI_BASE_URL") or "").rstrip("/")
+EXTERNAL_TOKEN = os.environ.get("MINI_TOKEN") or MINI_TOKEN
 STARTUP_TIMEOUT = 40.0
 
 
@@ -31,8 +34,7 @@ def free_port() -> int:
         return sock.getsockname()[1]
 
 
-@pytest.fixture(scope="session")
-def base_url():
+def _spawn_local_stub() -> tuple[subprocess.Popen, str]:
     port = free_port()
     proc = subprocess.Popen(
         [
@@ -52,24 +54,34 @@ def base_url():
         stderr=subprocess.STDOUT,
         text=True,
     )
-    url = BASE.format(port=port)
+    return proc, f"http://127.0.0.1:{port}"
+
+
+def _wait_ready(url: str, proc: subprocess.Popen | None) -> None:
     deadline = time.time() + STARTUP_TIMEOUT
-    ready = False
     while time.time() < deadline:
-        if proc.poll() is not None:
+        if proc is not None and proc.poll() is not None:
             output = proc.stdout.read() if proc.stdout else ""
             raise RuntimeError(f"uvicorn 提前退出：\n{output}")
         try:
             with httpx.Client(base_url=url, timeout=2.0, trust_env=False) as probe:
-                response = probe.get("/api/mini/healthz")
-            if response.status_code == 200:
-                ready = True
-                break
+                if probe.get("/api/mini/healthz").status_code == 200:
+                    return
         except httpx.HTTPError:
             time.sleep(0.25)
-    if not ready:
+    if proc is not None:
         proc.terminate()
-        raise RuntimeError("uvicorn 未在超时内就绪")
+    raise RuntimeError(f"测试环境 {url} 未在 {STARTUP_TIMEOUT}s 内就绪（/api/mini/healthz）")
+
+
+@pytest.fixture(scope="session")
+def base_url():
+    if EXTERNAL_BASE_URL:
+        _wait_ready(EXTERNAL_BASE_URL, None)
+        yield EXTERNAL_BASE_URL
+        return
+    proc, url = _spawn_local_stub()
+    _wait_ready(url, proc)
     try:
         yield url
     finally:
@@ -85,8 +97,8 @@ def client(base_url):
     with httpx.Client(
         base_url=base_url,
         timeout=10.0,
-        trust_env=False,
-        headers={"X-Mini-Token": MINI_TOKEN},
+        trust_env=False,  # 本机回环不经过系统代理
+        headers={"X-Mini-Token": EXTERNAL_TOKEN},
     ) as http:
         yield http
 
@@ -123,6 +135,5 @@ def fetch_payload(client: httpx.Client, contract: dict) -> tuple[httpx.Response,
         body = response.json()
         if created.status_code == 201:
             body["@submit"] = created.json().get("data")
-        response._contract_submit = created  # type: ignore[attr-defined]
         return response, body
     return response, response.json() if response.content else {}
