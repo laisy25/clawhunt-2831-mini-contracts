@@ -81,6 +81,7 @@ python tools/run_contract_report.py
   报错信息点名 `activity-list`、`activity-detail`、`activity-signup-result`、`my-signups`；
 - `tests/test_enum_drift.py::test_runtime_response_with_undeclared_enum_value_fails` 覆盖运行期路径：
   响应里出现契约未声明的枚举值时，`jsonschema` 的 `enum` 直接拦截并报页面名；
+- `signup_state` 的 6 个值逐个删除都有参数化用例（`test_each_signup_state_removal_is_detected`），每个枚举注册表也各删一值验证；
 - `tools/run_contract_report.py` 生成的报告里有同一演练的结论表。
 
 （这两条用「删掉注册表里的值」模拟后端改动，不改生产代码；每个枚举注册表都做了同样的漂移检查。）

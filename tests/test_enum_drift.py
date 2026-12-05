@@ -69,6 +69,29 @@ def test_backend_removing_cancelled_fails_and_names_pages(contracts, backend):
     assert set(drift["pages"]) == SIGNUP_STATE_PAGES
 
 
+@pytest.mark.parametrize("removed", [
+    "pending_review",
+    "confirmed",
+    "waitlisted",
+    "checked_in",
+    "cancelled",
+    "rejected",
+])
+def test_each_signup_state_removal_is_detected(removed, contracts, backend):
+    """signup_state 的 6 个枚举值逐个删除，都必须失败并点名同一批页面。"""
+    broken = dict(backend)
+    broken["SIGNUP_STATES"] = tuple(v for v in backend["SIGNUP_STATES"] if v != removed)
+    errors = audit_with(contracts, broken)
+    text = "\n".join(errors)
+    assert errors, f"删掉 {removed} 后未被检出"
+    assert removed in text
+    for page in SIGNUP_STATE_PAGES:
+        assert page in text, f"删掉 {removed} 后失败信息未点名 {page}"
+    drift = enum_drift(contracts, broken, "SIGNUP_STATES")
+    assert drift["removed_from_backend"] == [removed]
+    assert set(drift["pages"]) == SIGNUP_STATE_PAGES
+
+
 def test_every_enum_registry_drift_is_detected(contracts, backend):
     """每个枚举注册表都删一个值，都必须报错并点名页面。"""
     checked = 0

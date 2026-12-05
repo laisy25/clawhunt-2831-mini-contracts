@@ -1,15 +1,15 @@
 ============================= test session starts =============================
 platform win32 -- Python 3.14.0, pytest-9.2.0, pluggy-1.7.0
-Using --randomly-seed=1043834189
+Using --randomly-seed=1014202858
 rootdir: C:\Users\36315\Documents\deepseek-harness\default-workspace\deliveries\clawhunt-2831
 configfile: pytest.ini
 testpaths: tests
 plugins: anyio-4.15.1, hypothesis-6.170.28, cov-7.1.0, randomly-5.1.0, rerunfailures-16.7, xdist-3.8.0
-collected 62 items
+collected 68 items
 
-tests\test_page_contracts.py ..........................................  [ 67%]
-tests\test_docs.py ....                                                  [ 74%]
-tests\test_enum_drift.py .........                                       [ 88%]
-tests\test_consumer_sync.py .......                                      [100%]
+tests\test_consumer_sync.py .......                                      [ 10%]
+tests\test_enum_drift.py ...............                                 [ 32%]
+tests\test_docs.py ....                                                  [ 38%]
+tests\test_page_contracts.py ..........................................  [100%]
 
-============================= 62 passed in 2.68s ==============================
+============================= 68 passed in 2.69s ==============================

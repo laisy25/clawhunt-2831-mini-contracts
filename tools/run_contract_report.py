@@ -129,6 +129,7 @@ def main() -> int:
         lines.append(f"- 契约里仍有、后端已删：`{drift['removed_from_backend']}`")
         lines.append(f"- 受影响的页面：`{', '.join(drift['pages'])}`")
         lines.append("- `pytest` 侧由 `tests/test_enum_drift.py::test_backend_removing_cancelled_fails_and_names_pages` 断言失败并点名同一批页面。")
+        lines.append("- `signup_state` 的 6 个值逐个删除由 `test_each_signup_state_removal_is_detected` 参数化覆盖；每个枚举注册表也各删一值验证。")
         lines.append("")
         lines.append("## 复跑")
         lines.append("")
